@@ -1,0 +1,16 @@
+# 临时 / 工作目录
+.tmp/
+.workbuddy/
+# 构建产物
+dist/
+# 数据库文件（SQL 快照 .sql 保留）
+*.db
+*.sqlite
+*.sqlite3
+# IDE / 临时
+.idea/
+*.iml
+.vscode/
+__MACOSX/
+__pycache__/
+*.pyc

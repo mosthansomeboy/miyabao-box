@@ -1,0 +1,75 @@
+/* ============================================================
+   蜜芽宝盒 · 补充样式 extra.css
+   仅补齐 app2~app4 新增页面所需的少量组件，其余复用 app.css
+   ============================================================ */
+
+/* 让绝对定位的分区布局以滚动容器为参照，避免遮挡 TabBar */
+.page-scroll { position: relative; }
+.cat-layout { padding-top: 34px; }
+
+/* 上传占位按钮 */
+.f-add-img {
+  width: 64px; height: 64px; border-radius: 10px; border: 1.5px dashed var(--line-deep);
+  background: var(--bg); color: var(--text-3); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+}
+.f-add-img:active { border-color: var(--brand); color: var(--accent); }
+
+/* 状态徽标（后台与买家端共用语义） */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px;
+  border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.b-pink { background: var(--brand-faint); color: var(--accent); }
+.b-blue { background: #EAF6FC; color: #4E97BC; }
+.b-green { background: #EBF7EF; color: #4E9E6B; }
+.b-orange { background: #FDF3E3; color: #C98A3B; }
+.b-gray { background: var(--line); color: var(--text-2); }
+.b-red { background: #FDEDED; color: #D96B6B; }
+.b-cream { background: #FDF3E3; color: #C98A3B; }
+[data-theme="dark"] .b-blue { background: #22333D; color: #7FC4E2; }
+[data-theme="dark"] .b-green { background: #21332A; color: #8DCBA6; }
+[data-theme="dark"] .b-orange,
+[data-theme="dark"] .b-cream { background: #3A2E20; color: #E0AC6D; }
+[data-theme="dark"] .b-red { background: #3A2426; color: #E79A9A; }
+
+/* 订单 / 详情页底部操作条：按钮多了允许横向滚动 */
+.cart-bar { overflow-x: auto; }
+.cart-bar::-webkit-scrollbar { height: 0; }
+.cart-bar .btn { flex-shrink: 0; }
+
+/* 售后进度条内的连接线需要更细的可控宽度 */
+.order-tabs { border-bottom: 1px solid var(--line); }
+
+/* 常见问题 */
+.faq-item:last-child { border-bottom: 0 !important; }
+.faq-item .faq-a { animation: pagein 0.2s ease; }
+
+/* IM 消息区在滚动容器内铺满 */
+.im-body { min-height: 100%; }
+.bubble-row.me .b-ava { background: var(--brand-soft); }
+.bubble-row .b-goods { cursor: pointer; }
+
+/* 秒杀 / 团购区块的进度条 */
+.sk-stock i { transition: width 0.4s ease; }
+
+/* 全屏大图页：状态栏文字转白，顶部加渐变保证可读 */
+body.img-head .statusbar { color: #fff; text-shadow: 0 1px 6px rgba(30, 15, 20, 0.5); }
+.detail-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 1;
+  background: linear-gradient(180deg, rgba(30, 15, 20, 0.34), rgba(30, 15, 20, 0));
+  pointer-events: none;
+}
+
+/* 深色模式下图片弱化，避免刺眼 */
+[data-theme="dark"] .p-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .note-card { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); }
+
+/* 演示舞台在小屏下堆叠 */
+@media (max-width: 900px) {
+  .stage { flex-direction: column; gap: 18px; padding: 16px 10px; }
+  .stage-side { width: 100%; max-width: 375px; }
+  .stage-side .stage-links { flex-direction: row; flex-wrap: wrap; }
+  .stage-side .stage-links a { flex: 1 1 45%; }
+}

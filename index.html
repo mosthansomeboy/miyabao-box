@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蜜芽宝盒 · 母婴电商产品原型</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<style>
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(720px 480px at 10% 0%, rgba(248,177,193,.45), transparent 65%),
+      radial-gradient(620px 460px at 92% 12%, rgba(135,200,232,.32), transparent 65%),
+      radial-gradient(560px 420px at 60% 100%, rgba(255,211,155,.30), transparent 65%),
+      #FFF7F9;
+    padding: 56px 24px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .hero { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  .logo {
+    width: 62px; height: 62px; border-radius: 20px; display: flex; align-items: center;
+    justify-content: center; background: linear-gradient(135deg, #F8B1C1, #E87A90);
+    box-shadow: 0 14px 34px rgba(232,122,144,.34); flex-shrink: 0;
+  }
+  h1 { font-size: 38px; letter-spacing: 1.5px; line-height: 1.2; }
+  .en { display: block; font-size: 11px; letter-spacing: 5px; color: #B9AFB3; font-weight: 500; margin-top: 6px; }
+  .lede { margin: 18px 0 0; font-size: 15px; color: #6D6266; max-width: 660px; line-height: 1.85; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .chips span {
+    font-size: 12px; color: #C46880; background: rgba(255,255,255,.78); border-radius: 999px;
+    padding: 5px 13px; box-shadow: 0 6px 18px rgba(232,122,144,.10);
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+  .card {
+    background: rgba(255,255,255,.9); border-radius: 20px; padding: 22px;
+    box-shadow: 0 14px 40px rgba(232,122,144,.12); display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease; backdrop-filter: blur(6px);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 22px 52px rgba(232,122,144,.20); }
+  .card .ic {
+    width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center;
+    justify-content: center; color: #fff; background: linear-gradient(135deg, #F8B1C1, #E87A90);
+    margin-bottom: 14px;
+  }
+  .card:nth-child(2) .ic { background: linear-gradient(135deg, #B7DDF1, #87C8E8); }
+  .card:nth-child(3) .ic { background: linear-gradient(135deg, #FFE0AE, #F5B961); }
+  .card h2 { font-size: 17px; }
+  .card p { font-size: 12.5px; color: #888; line-height: 1.75; margin: 8px 0 14px; flex: 1; }
+  .card ul { font-size: 12px; color: #6D6266; line-height: 2; margin-bottom: 16px; }
+  .card ul li::before { content: "·"; color: #E87A90; margin-right: 7px; font-weight: 800; }
+  .go {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 42px; padding: 0 18px; border-radius: 999px; background: #E87A90; color: #fff;
+    font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 20px rgba(232,122,144,.30);
+  }
+  .go.blue { background: #5FAED4; box-shadow: 0 8px 20px rgba(95,174,212,.28); }
+  .go.ghost { background: #fff; color: #E87A90; border: 1.5px solid #F8B1C1; box-shadow: none; }
+
+  section { margin-top: 54px; }
+  section > h3 { font-size: 19px; margin-bottom: 4px; }
+  section > .sub { font-size: 12.5px; color: #999; margin-bottom: 18px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(232,122,144,.10); }
+  .sw i { display: block; height: 60px; }
+  .sw div { padding: 9px 11px; }
+  .sw b { display: block; font-size: 11.5px; }
+  .sw span { font-size: 10px; color: #A99EA2; letter-spacing: .4px; }
+
+  .script { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+  .step {
+    display: flex; gap: 12px; background: rgba(255,255,255,.82); border-radius: 14px; padding: 13px 16px;
+    box-shadow: 0 8px 24px rgba(232,122,144,.08);
+  }
+  .step b {
+    width: 24px; height: 24px; border-radius: 999px; background: #FEF0F3; color: #E87A90;
+    display: flex; align-items: center; justify-content: center; font-size: 11.5px; flex-shrink: 0;
+  }
+  .step p { font-size: 12.5px; color: #5F5559; line-height: 1.7; }
+  .step p em { font-style: normal; color: #E87A90; font-weight: 600; }
+
+  footer { margin-top: 52px; text-align: center; font-size: 11.5px; color: #B9AFB3; line-height: 2; }
+
+  @media (max-width: 860px) {
+    .grid, .swatches { grid-template-columns: 1fr 1fr; }
+    .script { grid-template-columns: 1fr; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20s-7.5-4.6-7.5-9.7A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z" fill="#fff" stroke="none"/>
+      </svg>
+    </div>
+    <div>
+      <h1>蜜芽宝盒<span class="en">MIYA BOX · MATERNAL & BABY COMMERCE</span></h1>
+    </div>
+  </div>
+
+  <p class="lede">
+    云朵奶感 · 柔雾粉的母婴精选商城高保真原型。以「宝宝档案」为核心资产：
+    生日自动计算月龄、过敏史参与选品与下单拦截，把个性化推荐做成可感知的细节。
+  </p>
+  <div class="chips">
+    <span>纯静态 · 零依赖 · 双击即开</span>
+    <span>买家端 30+ 屏</span>
+    <span>后台 10 个菜单</span>
+    <span>双端共享同一份数据</span>
+    <span>深色模式 × 三专区主题</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M10.5 18.5h3"/>
+        </svg>
+      </span>
+      <h2>买家端 App</h2>
+      <p>5 个 Tab 全链路：首页推荐 → 分类筛选 → 商详 SKU → 购物车 → 结算支付 → 订单 → 物流 → 评价 → 售后。</p>
+      <ul>
+        <li>宝宝档案与月龄匹配</li>
+        <li>过敏拦截二次确认</li>
+        <li>试用申领与晒单返券</li>
+        <li>种草圈与 IM 客服</li>
+      </ul>
+      <a class="go" href="app.html">进入买家端 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="4" width="17" height="16" rx="2.4"/><path d="M3.5 9h17M9 9v11"/>
+        </svg>
+      </span>
+      <h2>运营后台</h2>
+      <p>工作台、商品、订单、内容、营销、客服、分类、财务、设置全模块，覆盖从审核到对账的运营闭环。</p>
+      <ul>
+        <li>商品审核与 SKU 库存预警</li>
+        <li>订单发货 / 售后分类审核</li>
+        <li>敏感词库与内容复审</li>
+        <li>角色权限矩阵</li>
+      </ul>
+      <a class="go blue" href="admin.html">进入运营后台 <span>→</span></a>
+    </div>
+
+    <div class="card">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v8.5h8.5"/>
+        </svg>
+      </span>
+      <h2>设计规范</h2>
+      <p>柔雾粉为主色，浅天蓝与暖奶黄作辅助；圆角、留白、云朵与爱心点缀，不堆砌装饰。</p>
+      <ul>
+        <li>卡片圆角 16px / 图标 12px</li>
+        <li>深色模式仅替换中性色</li>
+        <li>三专区主题仅替换品牌色</li>
+        <li>字号整体偏大，长辈友好</li>
+      </ul>
+      <a class="go ghost" href="app.html#/settings">查看主题切换 <span>→</span></a>
+    </div>
+  </div>
+
+  <section>
+    <h3>色彩系统</h3>
+    <div class="sub">主色柔雾粉 #F8B1C1 · 强调按钮豆沙粉 #E87A90 · 背景 #FFF7F9</div>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F8B1C1"></i><div><b>柔雾粉</b><span>#F8B1C1</span></div></div>
+      <div class="sw"><i style="background:#E87A90"></i><div><b>豆沙粉</b><span>#E87A90</span></div></div>
+      <div class="sw"><i style="background:#87C8E8"></i><div><b>浅天蓝</b><span>#87C8E8</span></div></div>
+      <div class="sw"><i style="background:#FFD39B"></i><div><b>暖奶黄</b><span>#FFD39B</span></div></div>
+      <div class="sw"><i style="background:#FFF7F9"></i><div><b>奶白背景</b><span>#FFF7F9</span></div></div>
+      <div class="sw"><i style="background:#333333"></i><div><b>正文墨色</b><span>#333333</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>推荐演示脚本</h3>
+    <div class="sub">按顺序点击约 3 分钟，可完整走通「个性化推荐 → 过敏拦截 → 下单 → 售后」闭环</div>
+    <div class="script">
+      <div class="step"><b>1</b><p>首页顶部切换 <em>女宝 / 男宝 / 孕妈</em> 专区，观察品牌色与商品池同步变化。</p></div>
+      <div class="step"><b>2</b><p>进入「贝呵 3 段奶粉」详情，查看顶部 <em>过敏提示条</em>（小糯米档案含牛奶蛋白）。</p></div>
+      <div class="step"><b>3</b><p>点「加入购物车」触发 <em>过敏风险二次确认</em>，确认后进入购物车。</p></div>
+      <div class="step"><b>4</b><p>购物车勾选 → 去结算 → 选券 → 收银台支付，进入支付成功页。</p></div>
+      <div class="step"><b>5</b><p>订单详情查看进度；到「我的-宝宝档案」修改生日，月龄与推荐立即更新。</p></div>
+      <div class="step"><b>6</b><p>订单申请 <em>过敏售后</em>，上传凭证；再进后台审核退款，双端数据实时联动。</p></div>
+      <div class="step"><b>7</b><p>「我的-设置」切换 <em>深色模式</em>，叠加男宝专区验证色彩分层。</p></div>
+      <div class="step"><b>8</b><p>后台「内容管理-敏感词库」试用检测工具，再发布一篇含敏感词笔记验证拦截。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    蜜芽宝盒 v1.2.0 (MVP) · 产品原型演示<br>
+    图片来源 Pexels（免授权商用）· 数据保存在本机浏览器 localStorage，不含真实交易
+  </footer>
+</div>
+</body>
+</html>

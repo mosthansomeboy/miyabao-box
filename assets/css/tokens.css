@@ -1,0 +1,202 @@
+/* ============================================================
+   蜜芽宝盒 · 设计令牌 tokens.css
+   品牌色 / 中性色 / 深浅色 / 三专区主题 / 圆角 / 字号 / 阴影
+   深色模式只覆盖中性色；专区主题只覆盖品牌色，二者正交。
+   ============================================================ */
+
+:root {
+  /* ---- 品牌色 ---- */
+  --brand: #F8B1C1;            /* 柔雾粉 */
+  --brand-soft: #FCDFE6;       /* 浅粉填充 */
+  --brand-faint: #FEF0F3;      /* 极浅粉 */
+  --accent: #E87A90;           /* 豆沙粉：主 CTA */
+  --accent-deep: #D96B80;      /* CTA 按压态 */
+  --blue: #87C8E8;             /* 浅天蓝：男宝专区 / 辅助 */
+  --cream: #FFD39B;            /* 暖奶黄：孕妈专区 / 秒杀 */
+  --heart: #F49BB0;            /* 爱心点缀 */
+
+  /* ---- 中性色 ---- */
+  --text-1: #333333;
+  --text-2: #888888;
+  --text-3: #B9AFB3;
+  --bg: #FFF7F9;
+  --card: #FFFFFF;
+  --line: #F2E7EA;
+  --line-deep: #E9D8DD;
+  --mask: rgba(51, 26, 32, 0.45);
+
+  /* ---- 状态色（低饱和） ---- */
+  --ok: #7BC296;
+  --warn: #F5A65B;
+  --danger: #E88888;
+  --info: #87C8E8;
+
+  /* ---- 圆角 ---- */
+  --r-card: 16px;
+  --r-icon: 12px;
+  --r-pill: 999px;
+  --r-input: 12px;
+
+  /* ---- 字号 ---- */
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 16.5px;
+  --fs-xl: 19px;
+  --fs-price: 24px;
+
+  /* ---- 阴影 ---- */
+  --sh-card: 0 6px 22px rgba(232, 122, 144, 0.08);
+  --sh-float: 0 10px 30px rgba(232, 122, 144, 0.16);
+  --sh-cta: 0 6px 16px rgba(232, 122, 144, 0.32);
+
+  /* ---- 布局 ---- */
+  --tabbar-h: 58px;
+  --navbar-h: 52px;
+
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+/* ============ 深色模式：仅覆盖中性色与品牌亮化 ============ */
+[data-theme="dark"] {
+  --brand: #F3A0B3;
+  --brand-soft: #4A3038;
+  --brand-faint: #35262B;
+  --text-1: #F2E9EC;
+  --text-2: #A7959C;
+  --text-3: #6E5F65;
+  --bg: #171214;
+  --card: #221A1E;
+  --line: #352A2F;
+  --line-deep: #453840;
+  --mask: rgba(0, 0, 0, 0.62);
+  --sh-card: 0 6px 22px rgba(0, 0, 0, 0.35);
+  --sh-float: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ============ 专区主题：仅覆盖品牌色 ============ */
+/* 男宝专区：柔雾粉 → 浅天蓝 */
+body[data-zone="boy"] {
+  --brand: #87C8E8;
+  --brand-soft: #DFF1FB;
+  --brand-faint: #F0F9FE;
+  --accent: #E87A90;
+  --heart: #87C8E8;
+}
+body[data-zone="boy"][data-theme="dark"] {
+  --brand: #6FB6D8;
+  --brand-soft: #243B47;
+  --brand-faint: #1C2F3A;
+}
+
+/* 孕妈专区：柔雾粉 → 暖奶黄 */
+body[data-zone="mom"] {
+  --brand: #F5C08A;
+  --brand-soft: #FBE8D2;
+  --brand-faint: #FEF6EC;
+  --heart: #F5C08A;
+}
+body[data-zone="mom"][data-theme="dark"] {
+  --brand: #D8A468;
+  --brand-soft: #443423;
+  --brand-faint: #332819;
+}
+
+/* ============================================================
+   全局 reset 与通用工具类（两端共用）
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--text-1);
+  background: var(--bg);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+img { display: block; max-width: 100%; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; border: none; outline: none; background: none; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* 通用胶囊 / 标签 */
+.tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: var(--fs-xs); color: var(--accent);
+  background: var(--brand-faint); border-radius: var(--r-pill);
+  padding: 2px 8px; white-space: nowrap;
+}
+.tag-blue { color: #4E97BC; background: #EAF6FC; }
+.tag-cream { color: #C98A3B; background: #FDF3E3; }
+.tag-gray { color: var(--text-2); background: var(--line); }
+.tag-line { background: transparent; border: 1px solid var(--brand); }
+
+/* 价格 */
+.price { color: var(--accent); font-weight: 700; font-style: normal; }
+.price .yen { font-size: 0.62em; font-weight: 600; }
+.price-origin { color: var(--text-3); font-size: var(--fs-sm); text-decoration: line-through; }
+
+/* 按钮 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--r-pill); font-size: var(--fs-md); font-weight: 600;
+  padding: 0 22px; height: 40px; transition: transform 0.12s ease, opacity 0.15s ease;
+  white-space: nowrap; user-select: none;
+}
+.btn:active { transform: scale(0.96); }
+.btn-cta { background: var(--accent); color: #fff; box-shadow: var(--sh-cta); }
+.btn-soft { background: var(--brand-soft); color: var(--accent); }
+.btn-line { border: 1.5px solid var(--brand); color: var(--accent); background: var(--card); }
+.btn-ghost { background: var(--line); color: var(--text-2); }
+.btn-disabled { opacity: 0.45; pointer-events: none; }
+.btn-block { width: 100%; height: 46px; font-size: var(--fs-lg); }
+
+/* 卡片 */
+.card {
+  background: var(--card); border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+}
+
+/* 空状态 */
+.empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 48px 24px; color: var(--text-2); font-size: var(--fs-md);
+}
+.empty .empty-ico { width: 72px; height: 72px; opacity: 0.6; }
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(100deg, var(--line) 40%, var(--brand-faint) 50%, var(--line) 60%);
+  background-size: 200% 100%;
+  animation: sk 1.2s infinite linear;
+  border-radius: var(--r-input);
+}
+@keyframes sk { to { background-position: -200% 0; } }
+
+/* 单行/多行截断 */
+.ellip { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ellip-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ellip-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 滚动条隐藏 */
+.noscroll::-webkit-scrollbar { display: none; }
+.noscroll { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* 云朵背景装饰 */
+.clouds {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+}
+.clouds::before, .clouds::after {
+  content: ""; position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--brand-soft) 0%, transparent 70%);
+  opacity: 0.55;
+}
+.clouds::before { width: 260px; height: 200px; top: -60px; right: -70px; }
+.clouds::after { width: 220px; height: 180px; top: 30%; left: -80px; opacity: 0.4; }
+
+/* 小爱心点缀 */
+.heart-dot { color: var(--heart); font-size: 12px; }
